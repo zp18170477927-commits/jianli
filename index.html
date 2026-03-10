@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Portfolio - 邹平</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+  <style>
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#fafafa] text-[#1a1a1a] font-sans selection:bg-orange-500 selection:text-white">
+  <div id="root"></div>
+  <script id="app-script" type="text/babel">
+    const { useState, useEffect, useMemo, useRef } = React;
+    const { motion, AnimatePresence } = window.Motion;
+
+    // === DATA_START ===
+    const MASTER_DATA = {
+  "profile": {
+    "name": "邹平",
+    "role": "电商设计 & 平面设计",
+    "bio": "专注电商视觉艺术与平面设计，深耕行业多年。擅长将传统 keyshot渲染、高级精修技术与前沿 AIGC（人工智能生成内容）流深度融合。致力于通过 AI 赋能打破传统设计效率瓶颈，在坚持高水准设计美学的同时，利用 AI 驱动的增长逻辑为品牌打造极具转化力的全链路视觉资产。",
+    "email": "871407582@qq.com",
+    "wechat": "Sky98728"
+  },
+  "skills": [
+    {
+      "id": "s1",
+      "name": "品牌视觉设计",
+      "level": 95,
+      "subtext": "Brand Identity, Logo Design, VI System"
+    },
+    {
+      "id": "s2",
+      "name": "电商详情页/KV",
+      "level": 90,
+      "subtext": "E-commerce Layout, High-conversion KV, Typographic"
+    },
+    {
+      "id": "s3",
+      "name": "C4D / 3D 渲染",
+      "level": 88,
+      "subtext": "Octane Render, Product Modeling, Lighting & Texture"
+    },
+    {
+      "id": "s4",
+      "name": "产品后期精修",
+      "level": 92,
+      "subtext": "High-end Retouching, Color Grading, Compositing"
+    }
+  ],
+  "experience": [
+    {
+      "id": "e1",
+      "company": "深圳玩出界数字信息有限公司",
+      "role": "电商视觉设计（AI方向）",
+      "period": "2024/11-2026/3",
+      "desc": "主导品牌电商视觉体系构建，精通产品渲染、详情页全案策划及包装设计。擅长运用数据思维进行直通车素材测图，精准提升点击转化。 开发AI 自动化工具，解决高频重复性需求，在保证视觉质感的同时，实现图片产出的规模化提升。"
+    },
+    {
+      "id": "e2",
+      "company": "申义智能科技有限公司",
+      "role": "电商视觉设计师",
+      "period": "2021/04-2024/10",
+      "desc": "1.负责电商活动视觉方案策划与页面制作，主动提供创意想法以提升页面交互体验。\n2.直通车、详情页、banner、首页、设计，基于数据反馈持续优化点击率。\n3.产品短视频剪辑，确保产品动态视觉在社交媒体及平台的高质量呈现。\n4.品负责从线上详情页到线下画册、包装及说明书的全套品牌物料设计与输出。"
+    },
+    {
+      "id": "1773039198025",
+      "role": "电商设计",
+      "company": "一领创意摄影",
+      "period": "2020/04-2021/04",
+      "desc": "1.负责产品 3D 渲染与高级精修，精准还原材质，提升产品线上视觉竞争力。\n\n2.负责详情页、活动海报的策划与执行，结合运营需求产出具备商业美感的设计方案。\n\n3.负责产品包装结构视觉、多语言说明书等印刷类物料设计，确保生产输出质量。"
+    },
+    {
+      "id": "1773039198633",
+      "role": "电商设计师",
+      "company": "深圳美仁达电子科技有限公司",
+      "period": "2019/04-2020/03",
+      "desc": "负责电商店铺整体视觉风格把控，包括首页广告位布局、营销活动及专题页面的视觉设计与美化，确保页面符合品牌调性。\n主导店铺装修及详情页设计，通过优化页面逻辑与视觉细节，提升用户访问深度及页面转化率。"
+    },
+    {
+      "id": "1773039272817",
+      "role": "平面设计师",
+      "company": "杭州创艺设科技有限公司",
+      "period": "2018/11-2019/04",
+      "desc": "负责海报、画册及 LOGO 的视觉开发，协助品牌 VI 系统建立。专注细节打磨与规范执行，确保设计方案精准传递品牌内核，助力企业构建标准化、专业化的视觉形象。"
+    }
+  ],
+  "projects": [
+    {
+      "id": "1773053073259",
+      "title": "Mate70真皮镜头支架壳",
+      "category": "电商详情",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/848841196578a585e7ac30eab7100f9ccf209365f3e877-fCE31N_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-5084a8f1c60671d2146f70f61f76a93c",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773053036269",
+      "title": "Mate80透明支架壳",
+      "category": "电商详情",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/3d19065db1bc2ed67ff43faad657bb0b924b63e77a2c3b-p7w4ph_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-32590854100ac42d3633bc8942e7040a",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773052986372",
+      "title": "P80素皮手机壳详情",
+      "category": "电商详情",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/93b5d04c4435f9f146c7f852edaf8fef5b7ac45fad1f32-owT0gU_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-6da1890b51c6c680f96090bdab2a4403",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773051422797",
+      "title": "摄像头精修3",
+      "category": "产品精修",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/bb01b6ddae1033cb80649f304b17844f78a7682bb6e89-bT68Jl?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-e8c5bce41b92200a4696d918ced94875",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773050895462",
+      "title": "摄像头精修2",
+      "category": "产品精修",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/87e7860ce71fc759d0ac1cbd7aea5bf02c32fdba5fa60-Xbfqfd_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-7748d308ccccb4b3238e8979ef16df99",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773050886686",
+      "title": "摄像头精修1",
+      "category": "产品精修",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/20522d6e67afc47c16032be6cec50d005b0aa0461113a0-ibrGBv?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-91fa1ce3158e77e2924b2832db02b1c2",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773050755989",
+      "title": "域上美育Logo",
+      "category": "海报/平面",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/7d849390db57ec02cded02eb6bdcc2f364d1380410ab3f-bhaRo7?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-b4ac6f6dad7abac0aa336c252945c157",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773050689287",
+      "title": "镜头支架真皮壳详情",
+      "category": "电商详情",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/e6e9043c7441e213fe50800f54fdeaefbe0f0f5192bf83-RcqyvI_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-a7098c0e602616f6b09872e1ade70067",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773050598422",
+      "title": "眉笔详情（2021）",
+      "category": "电商详情",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/579249d08c6482310c415d8bfbb4ac8b3d6f107226935d-G5bxW8_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-575c9202f2da357a478d8512e91ba115",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773050546582",
+      "title": "美容仪详情（2021）",
+      "category": "电商详情",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/8355ab60142c14c0e77cb92f770505f2a2a6f5ae2c8e53-cB9tZ3_fw658?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-4f2f059fa1db743d4d5124f7d1dfef92",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773049950767",
+      "title": "手机壳包装设计",
+      "category": "海报/平面",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/decf01f36cbebf72b1d66ae13e58c9310c9e280f242fe8-VXFUu2_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-8e026af77146c62aaa782f5cbe520952",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773049823271",
+      "title": "新作品",
+      "category": "海报/平面",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/2542825b4b5991ca9d26fd6053d87d4f93e0d85c623c3-7UsTfG_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-b17c10a52e4d6f6800fec62f43cb8efe",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773049766087",
+      "title": "深圳礼品展2",
+      "category": "海报/平面",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/afd1c436257497859e21efacac37d583129bbb9a10dcd3-aaeBS2_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-941b84be6306999530cfff7b2c037fc1",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773049749462",
+      "title": "海报/平面",
+      "category": "海报/平面",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/c4716aa5645ef5a8056605cfcf0f792ee16dde522df7eb-KbKJbN_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-6633554546ed581111b5eed6ecc8670d",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773049677294",
+      "title": "海报/平面",
+      "category": "海报/平面",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/8fde38154059ed1763a6331849caf08100b3a0f9588120-7t3z0I_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-9e0f42d3daccf0a6873ce4ff1f3e4b80",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773049607191",
+      "title": "霜降",
+      "category": "海报/平面",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/ddf34125c92398a5fd5e4007460fe3d3dda413383f95b3-GUwdYP?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-d9c880c9147deefe6d15f03e70463835",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773048615576",
+      "title": "中秋海报",
+      "category": "海报/平面",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/cc4076a2e28cee054d1d4e92adfd4cbaa382fa251b0062-6Tamul_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-7ab5f77ec8646392a0db9d1e6f1962a0",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773046790874",
+      "title": "13",
+      "category": "主图/直通车",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/75921eb4c2a9a590d70423ac17f16c7c5703a3d8128cba-DXsjNY_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-8f82b49b8b516c9b36ea2a7eae8c0f8b",
+        "https://gd-hbimg-edge.huaban.com/c0e0ec87398fba155b5d756a98658738729c512411e169-SoxOBV_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-c7fbcfc30520424fda913cacbc2bd7be",
+        "https://gd-hbimg-edge.huaban.com/0ab84f2fdba01f54f57145811a86d89c09c30cd616acd6-2IX9LB_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-0d57f31ddf1dc0491deed69357418eaf",
+        "https://gd-hbimg-edge.huaban.com/f8717193cfd3496b2558d868df308abfa40314d7156d2b-43HBQE_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-6e8fd872cda03f3d6ecd02654c0a64f5"
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773046725026",
+      "title": "12",
+      "category": "主图/直通车",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/918547eda9aed7f8f1ebb5dee541bb83edc9cef0156095-pavnFW_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-aff8d2d138f6c5ff1cbaa57a61134115",
+        "https://gd-hbimg-edge.huaban.com/3f3edfbd64d01f227d1067181633999a695d9b50e8bc1-HV1Gx8_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-21d1c96068dc477fc4d023a7d90effa8",
+        "https://gd-hbimg-edge.huaban.com/dab089d8fb0010e2a8d0b4b6299e77d08d4c98dd14074c-Jjkb6p_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-07e2733d44e9acc8a39a1d821b0f6099",
+        "https://gd-hbimg-edge.huaban.com/64d1090685ff1bc97a1e717eed25f096071fdfe41877bb-JSs3yl_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-7e40c72937a866739e43b404c84b2f17"
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773046668074",
+      "title": "11",
+      "category": "主图/直通车",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/0961830408e359813e76e011694ea077824e78be18fcec-Rc1C56_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-aa8a42317f0c66dd70103cc3fa055f2d",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773046528626",
+      "title": "10",
+      "category": "主图/直通车",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/f0d26b1ab99d87fa610c1ef4786d66b29c6f0e921257b0-D6xt67_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-0f4f01c86c361bd7f780b1410b80c904",
+        "https://gd-hbimg-edge.huaban.com/f9454637e2b6a13f949c3c0a1da979f91916459714f661-IJjttW_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-260563a6139e87634295a9454c52629d",
+        "https://gd-hbimg-edge.huaban.com/ea14057bdc150777590b27c5c7633b1e019ef66c12495a-El0LVV_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-b17953096960b5b03184336b0ed0ff5c",
+        "https://gd-hbimg-edge.huaban.com/0cd1b060212a6cde0bfa81b41d713b0b21fbfb6010da76-qRIkcz_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-34118fff6e23d62348c56341eea9e1bf"
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773046343218",
+      "title": "09",
+      "category": "主图/直通车",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/4b7459b524428570adce806dcdbd49eb9fdd9d55135291-Kx4KjL_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-57b07a159b2913b5e1bdf2856f9688bb",
+        "https://gd-hbimg-edge.huaban.com/d2725e5345549b536ef12ed7b722341008440b56146565-0KQ4it_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-41dfafa45db3a6f7dd644cae6148116a",
+        "https://gd-hbimg-edge.huaban.com/fe9e046f2d83136b8f1af9a1d6a65c58277b015d10c2dc-4Siwci_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-740478683434cd27aaa318a3612ae104",
+        "https://gd-hbimg-edge.huaban.com/718094faa6865ae95a691d89c6f978eafd0c88f511e116-msXiWV_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-855640ce9c8d29860a0771106323f757"
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773044726708",
+      "title": "08",
+      "category": "主图/直通车",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/80e010efe6b239c9eacf9a5bb418f00aa9e2de351481dd-T3GEkq_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-f90bf2cb2cb10091f346cda952dc1cbe",
+        "https://gd-hbimg-edge.huaban.com/b6b5910fde2b4c2a2b36f90860d3dcc499c0df5213a147-c8ZdN0_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-cbb051f10eda656b84c6082426f25b68",
+        "https://gd-hbimg-edge.huaban.com/684fc04f491b69d1df57615a40c8e537c9ff6ef7178b35-rH9FMX_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-091223d9324e7a68f1f79cd2e3f1bb29",
+        "https://gd-hbimg-edge.huaban.com/dfff6b485803c1e1a7c398c228ce882a33f61935182361-ifUmm4_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-d02e920cac32235bc36c11c0b94fbf82"
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773043997788",
+      "title": "07",
+      "category": "渲染/AI合成",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/87d459d3e47ea7e00e84271a7957a271ec5eec3b4b403d-JqYzr5_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-e0901a1f97be737c2a9d52efbe73ef0b",
+        "https://gd-hbimg-edge.huaban.com/0acb667e6d5a1b7cde31e2c2b5142afb84e814153cc415-qyx6ws_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-71086496c448d391f268ed92bcf48642",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773043848909",
+      "title": "05",
+      "category": "渲染/AI合成",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/5c0030308510648cc5349340a50b0959b8c247e019b785-l6GIqx_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-8c2423427dcf9680b46896fedf600bb5",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773043502645",
+      "title": "04",
+      "category": "渲染/AI合成",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/88489bdf37038291922e6ac9930b3761048c7e653f2589-v6TsvZ_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-196487967f5a6e4d7575c662a9c632b8",
+        "",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773043498069",
+      "title": "03",
+      "category": "渲染/AI合成",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/5a5c88b32449a2bcb74b20d61932541a8636c3556adc47-eDnFfZ_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-9b6e96cf0c7038f1740dda099d9be08b",
+        "https://gd-hbimg-edge.huaban.com/df9aac751ddb8a3dc9d357a445a5cdb24b64b56a58aaac-Bl5cYd_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-0c0c8d661131d8abc569b844839d5798",
+        "https://gd-hbimg-edge.huaban.com/fc156ed28acd79dacd7c7ef80730853b9b366e4d35055a-c0bCgA_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-6a5292793676af3acb801a7c16fc8062",
+        "https://gd-hbimg-edge.huaban.com/afc1808de63fc1053caa970bc90429064e7a03b34a3279-YL90A2_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-164d5c660be1558f0c2193d1047faf7f"
+      ],
+      "desc": ""
+    },
+    {
+      "id": "1773043163022",
+      "title": "02",
+      "category": "渲染/AI合成",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/294691fdbb3e6a6ab1379881f5ee2a849f29cf2943e044-wgu0hH?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-56355f6920e09019ef912af5e63e5b60",
+        "https://gd-hbimg-edge.huaban.com/a2d7ef48b35a057a8478f370e36a6e5d6e7692ec828ede-KpfegV_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-cc8bee947bac5a20a0c0f9d8637c7c6b",
+        "",
+        ""
+      ],
+      "desc": ""
+    },
+    {
+      "id": "p1",
+      "title": "01",
+      "category": "渲染/AI合成",
+      "images": [
+        "https://gd-hbimg-edge.huaban.com/14b5e9b8bc477b27dc6ac1ef7601109f4b8d53ea5377a8-fSdWvh_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-f25f3b97b1e8ab689a3063a33c986ade",
+        "https://gd-hbimg-edge.huaban.com/799031a60c53055eaa1e9f7fbd5125e649155cda5ab9fe-zBGhWw_fw658webp?auth_key=1773057600-3157fa2b2d60484d9e2b6a8979dab45c-0-88a3b3061c4ce231979daee845e5277d",
+        ""
+      ],
+      "desc": ""
+    }
+  ]
+};
+    // === DATA_END ===
+
+    const LOCAL_STORAGE_KEY = 'portfolio_local_data_v1';
+
+    const getOptimizedImageUrl = (url, width = 800) => {
+      if (!url) return '';
+      if (url.includes('unsplash.com')) {
+        const baseUrl = url.split('?')[0];
+        return `${baseUrl}?auto=format&fit=crop&q=80&w=${width}`;
+      }
+      return url;
+    };
+
+    const SectionTitle = ({ title, subtitle }) => (
+      <div className="mb-12">
+        <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-4xl md:text-5xl font-bold mb-4 tracking-tighter">{String(title)}</motion.h2>
+        <motion.div initial={{ width: 0 }} whileInView={{ width: "60px" }} viewport={{ once: true }} className="h-1 bg-orange-500 mb-4" />
+        <p className="text-gray-500 uppercase tracking-widest text-sm font-bold">{String(subtitle)}</p>
+      </div>
+    );
+
+    function App() {
+      const [isAdminMode, setIsAdminMode] = useState(false);
+      const [isAuthenticated, setIsAuthenticated] = useState(false);
+      const [activeTab, setActiveTab] = useState('全部');
+      const [selectedProject, setSelectedProject] = useState(null);
+      const [zoomedImage, setZoomedImage] = useState(null);
+      const [saveStatus, setSaveStatus] = useState('idle');
+
+      const [profile, setProfile] = useState(() => {
+        const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+        return saved ? JSON.parse(saved).profile : MASTER_DATA.profile;
+      });
+      const [skills, setSkills] = useState(() => {
+        const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+        return saved ? JSON.parse(saved).skills : MASTER_DATA.skills;
+      });
+      const [projects, setProjects] = useState(() => {
+        const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+        return saved ? JSON.parse(saved).projects : MASTER_DATA.projects;
+      });
+      const [experience, setExperience] = useState(() => {
+        const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+        return saved ? JSON.parse(saved).experience : MASTER_DATA.experience;
+      });
+
+      useEffect(() => {
+        setSaveStatus('saving');
+        const dataToSave = { profile, skills, projects, experience };
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(dataToSave));
+        const timer = setTimeout(() => setSaveStatus('saved'), 500);
+        return () => clearTimeout(timer);
+      }, [profile, skills, projects, experience]);
+
+      const categories = useMemo(() => {
+        const catsInDb = new Set(projects.map(p => {
+          const c = typeof p.category === 'string' ? p.category.trim() : '';
+          return c || '未分类';
+        }));
+        return ['全部', ...Array.from(catsInDb)];
+      }, [projects]);
+
+      const filteredProjects = useMemo(() => {
+        return activeTab === '全部' ? projects : projects.filter(p => (p.category || '未分类') === activeTab);
+      }, [projects, activeTab]);
+
+      const handleCollaborate = () => {
+        setSelectedProject(null);
+        setTimeout(() => {
+          const contactSection = document.getElementById('联系');
+          if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
+        }, 400);
+      };
+
+      return (
+        <div className="min-h-screen bg-[#fafafa] text-[#1a1a1a] font-sans selection:bg-orange-500 selection:text-white">
+          <button 
+            onClick={() => isAdminMode ? (setIsAdminMode(false), setIsAuthenticated(false)) : setIsAdminMode(true)}
+            className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 p-2.5 md:p-4 bg-orange-500 text-white rounded-full shadow-lg hover:scale-110 hover:bg-orange-600 transition-all flex items-center gap-1 md:gap-2 group opacity-50 md:opacity-100 hover:opacity-100"
+          >
+            <span className="text-base md:text-xl">{isAdminMode ? "🚪" : "⚙️"}</span>
+            <span className="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 font-bold whitespace-nowrap px-0 group-hover:px-2 text-xs hidden md:block">
+              {isAdminMode ? "退出后台" : "管理后台"}
+            </span>
+          </button>
+
+          <AnimatePresence>
+            {isAdminMode && !isAuthenticated && (
+              <AdminLogin onVerify={() => setIsAuthenticated(true)} onCancel={() => setIsAdminMode(false)} />
+            )}
+          </AnimatePresence>
+
+          {isAdminMode && isAuthenticated ? (
+            <AdminPanel 
+              profile={profile} setProfile={setProfile}
+              skills={skills} setSkills={setSkills}
+              projects={projects} setProjects={setProjects}
+              experience={experience} setExperience={setExperience}
+              saveStatus={saveStatus}
+              onClose={() => { setIsAdminMode(false); setIsAuthenticated(false); }} 
+            />
+          ) : (
+            <>
+              <PortfolioView 
+                profile={profile} skills={skills} projects={projects} experience={experience} categories={categories}
+                activeTab={activeTab} setActiveTab={setActiveTab} filteredProjects={filteredProjects} onProjectClick={setSelectedProject}
+              />
+              <AnimatePresence>
+                {selectedProject && (
+                  <ProjectDetailModal 
+                    project={selectedProject} 
+                    onClose={() => setSelectedProject(null)} 
+                    onImageClick={(url) => setZoomedImage(url)}
+                    onCollaborate={handleCollaborate}
+                  />
+                )}
+              </AnimatePresence>
+              <AnimatePresence>
+                {zoomedImage && (
+                  <motion.div 
+                    initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setZoomedImage(null)}
+                    className="fixed inset-0 z-[200] bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 cursor-zoom-out"
+                  >
+                    <motion.img 
+                      initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }}
+                      src={zoomedImage} className="max-w-full max-h-full object-contain" alt="Lightbox"
+                    />
+                    <button className="absolute top-8 right-8 text-white p-2 hover:bg-white/10 rounded-full transition-colors text-2xl">❌</button>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </>
+          )}
+        </div>
+      );
+    }
+
+    function AdminInput({ label, value, onSync, placeholder, className = "" }) {
+      const [local, setLocal] = useState(value || '');
+      useEffect(() => { setLocal(value || ''); }, [value]);
+      const triggerSync = () => { if (local !== value) onSync(local); };
+      return (
+        <div className="space-y-1 w-full text-left">
+          {label && <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400 block">{label}</label>}
+          <input 
+            type="text" value={local} onChange={(e) => setLocal(e.target.value)} onBlur={triggerSync} onKeyDown={(e) => e.key === 'Enter' && triggerSync()} placeholder={placeholder}
+            className={`w-full bg-white md:bg-gray-50 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 ring-orange-500 outline-none transition-all ${className}`}
+          />
+        </div>
+      );
+    }
+
+    function AdminTextarea({ label, value, onSync, placeholder, rows = 4 }) {
+      const [local, setLocal] = useState(value || '');
+      useEffect(() => { setLocal(value || ''); }, [value]);
+      const triggerSync = () => { if (local !== value) onSync(local); };
+      return (
+        <div className="space-y-1 w-full text-left">
+          {label && <label className="text-[10px] font-bold uppercase tracking-widest text-gray-400 block">{label}</label>}
+          <textarea 
+            value={local} onChange={(e) => setLocal(e.target.value)} onBlur={triggerSync} rows={rows} placeholder={placeholder}
+            className="w-full bg-gray-50 border-none rounded-2xl p-6 focus:ring-2 ring-orange-500 outline-none text-lg italic transition-all"
+          />
+        </div>
+      );
+    }
+
+    function AdminLogin({ onVerify, onCancel }) {
+      const [password, setPassword] = useState('');
+      const [error, setError] = useState(false);
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (password === '5627511') onVerify();
+        else { setError(true); setPassword(''); setTimeout(() => setError(false), 2000); }
+      };
+      return (
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center bg-white/90 backdrop-blur-md p-6 text-center">
+          <motion.div initial={{ y: 20 }} animate={{ y: 0 }} className="max-w-md w-full space-y-6">
+            <div className="mx-auto w-12 h-12 bg-orange-500 text-white rounded-xl flex items-center justify-center shadow-lg animate-bounce text-xl">🔒</div>
+            <h2 className="text-2xl font-black italic tracking-tighter uppercase">验证身份</h2>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <input autoFocus type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="请输入管理员密码" className={`w-full bg-gray-100 border-2 rounded-2xl px-6 py-4 outline-none text-center font-bold tracking-widest ${error ? 'border-red-400' : 'border-transparent focus:border-orange-500'}`} />
+              <button type="submit" className="w-full bg-orange-500 text-white font-bold py-4 rounded-2xl hover:bg-orange-600 transition-all uppercase tracking-widest text-xs">进入后台</button>
+              <button type="button" onClick={onCancel} className="text-gray-400 text-xs font-bold hover:text-black uppercase tracking-widest">返回</button>
+            </form>
+          </motion.div>
+        </motion.div>
+      );
+    }
+
+    function ProjectDetailModal({ project, onClose, onImageClick, onCollaborate }) {
+      const projectImages = Array.isArray(project.images) ? project.images.filter(img => img) : [];
+      useEffect(() => { document.body.style.overflow = 'hidden'; return () => { document.body.style.overflow = 'auto'; }; }, []);
+      return (
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-12 bg-black/80 backdrop-blur-sm" onClick={onClose}>
+          <motion.div initial={{ scale: 0.95 }} animate={{ scale: 1 }} exit={{ scale: 0.95 }} className="bg-white w-full max-w-7xl max-h-[90vh] rounded-3xl overflow-hidden flex flex-col md:flex-row shadow-2xl relative" onClick={e => e.stopPropagation()}>
+            <button onClick={onClose} className="absolute top-6 right-6 z-10 p-2 hover:bg-gray-100 rounded-full transition-colors hidden md:block text-xl">❌</button>
+            <div className="md:w-2/3 bg-gray-50 overflow-y-auto p-4 md:p-8 space-y-4 md:space-y-8 scrollbar-hide">
+              {projectImages.length > 0 ? (
+                projectImages.map((img, idx) => (
+                  <div key={idx} className="relative group cursor-zoom-in" onClick={() => onImageClick(img)}>
+                    <img src={getOptimizedImageUrl(img, 1600)} alt={`${project.title} - ${idx + 1}`} className="w-full h-auto rounded-xl shadow-sm transition-transform duration-500 group-hover:scale-[1.01]" loading="lazy" />
+                    <div className="absolute inset-0 bg-orange-500/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><div className="p-3 bg-white/20 backdrop-blur rounded-full text-white text-2xl">🔍</div></div>
+                  </div>
+                ))
+              ) : (<div className="w-full aspect-video bg-gray-200 rounded-xl flex items-center justify-center italic text-gray-400">暂无详情图片</div>)}
+              <button onClick={onClose} className="absolute top-6 left-6 md:hidden p-3 bg-white/50 backdrop-blur rounded-full text-black shadow-lg text-lg">❌</button>
+            </div>
+            <div className="md:w-1/3 p-8 md:p-12 overflow-y-auto flex flex-col bg-white border-l border-gray-100">
+              <div className="mb-8"><span className="text-[10px] font-bold tracking-widest text-orange-600 uppercase italic bg-orange-50 px-2 py-1 rounded">{String(project.category || "未分类")}</span></div>
+              <div className="mb-auto">
+                <h2 className="text-3xl font-black mb-6 tracking-tight leading-tight uppercase">{String(project.title)}</h2>
+                <div className="h-1 w-12 bg-orange-500 mb-8" />
+                <h4 className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-4 tracking-[0.2em]">项目详情 / Details</h4>
+                <p className="text-gray-600 leading-relaxed text-lg whitespace-pre-wrap">{String(project.desc || "暂无详细介绍。")}</p>
+              </div>
+              <div className="mt-12 pt-8 border-t border-gray-100">
+                 <button onClick={onCollaborate} className="flex items-center gap-2 text-sm font-black group uppercase tracking-widest text-orange-500 hover:text-orange-600 transition-colors">联系我洽谈合作 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+      );
+    }
+
+    function PortfolioView({ profile, skills, projects, experience, categories, activeTab, setActiveTab, filteredProjects, onProjectClick }) {
+      const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.2, delayChildren: 0.3 } } };
+      const itemVariants = { hidden: { y: 100, opacity: 0 }, visible: { y: 0, opacity: 1, transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1] } } };
+      const fadeUpVariants = { hidden: { y: 20, opacity: 0 }, visible: { y: 0, opacity: 1, transition: { duration: 0.8, ease: "easeOut" } } };
+      return (
+        <>
+          <nav className="fixed top-0 w-full z-40 bg-white/80 backdrop-blur-md border-b border-gray-100 px-6">
+            <div className="max-w-7xl mx-auto h-20 flex items-center justify-between">
+              <div className="text-xl font-bold tracking-tighter italic uppercase text-orange-500">Portfolio.</div>
+              <div className="hidden md:flex space-x-8 text-sm font-medium tracking-wide">
+                {['关于', '作品', '经历', '联系'].map((item) => <a key={item} href={`#${item}`} className="hover:text-orange-500 transition-colors tracking-tight text-xs uppercase font-bold">{item}</a>)}
+              </div>
+            </div>
+          </nav>
+          <section className="relative min-h-[90vh] flex items-center justify-center pt-20 px-6 overflow-hidden text-center">
+            <motion.div className="max-w-5xl w-full" variants={containerVariants} initial="hidden" animate="visible">
+              <h1 className="text-6xl md:text-[11rem] font-black mb-12 leading-[0.85] tracking-tighter uppercase italic overflow-hidden">
+                <div className="overflow-hidden"><motion.div variants={itemVariants}>Design</motion.div></div>
+                <div className="overflow-hidden"><motion.div variants={itemVariants} className="text-gray-300">is the</motion.div></div>
+                <div className="overflow-hidden"><motion.div variants={itemVariants}>message.</motion.div></div>
+              </h1>
+              <motion.p variants={fadeUpVariants} className="text-lg md:text-2xl text-gray-500 max-w-2xl leading-relaxed mb-16 mx-auto font-medium">
+                你好，我是 <span className="text-black font-bold">{profile.name}</span> <br className="md:hidden" />
+                一名专注于 <span className="text-orange-500 font-bold underline decoration-orange-200 underline-offset-8">{profile.role}</span> 的设计师。
+              </motion.p>
+              <motion.div variants={fadeUpVariants} className="flex justify-center">
+                <a href="#作品" className="flex items-center gap-3 group text-xl font-bold uppercase tracking-tighter border-b-2 border-orange-500 pb-2 hover:border-black hover:text-black transition-all">查看项目集 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6 group-hover:translate-x-1 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+              </motion.div>
+            </motion.div>
+          </section>
+          <section id="关于" className="py-24 px-6 bg-white">
+            <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_1.2fr] gap-20 items-start">
+              <div className="lg:sticky lg:top-32"><SectionTitle title="自我介绍" subtitle="About me" /><p className="text-2xl md:text-3xl leading-relaxed text-gray-700 mb-8 italic font-light">"{profile.bio}"</p></div>
+              <div className="space-y-12">
+                <h3 className="text-xs font-bold tracking-[0.3em] uppercase text-gray-400 mb-8 border-b border-gray-100 pb-4">技术储备 / Professional Skills</h3>
+                <div className="space-y-10">
+                  {skills.map((skill, i) => (
+                    <div key={i} className="group">
+                      <div className="flex justify-between items-end mb-4">
+                        <div className="space-y-1"><h4 className="text-xl font-black uppercase tracking-tight group-hover:text-orange-600 transition-colors">{skill.name}</h4><p className="text-xs text-gray-400 font-medium tracking-wide uppercase italic">{skill.subtext || "Professional mastery and application"}</p></div>
+                        <span className="text-sm font-mono font-bold text-orange-600">{skill.level}%</span>
+                      </div>
+                      <div className="h-2.5 w-full bg-gray-50 rounded-full overflow-hidden border border-gray-100/50"><motion.div initial={{ width: 0 }} whileInView={{ width: `${skill.level}%` }} transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1], delay: i * 0.1 }} viewport={{ once: true }} className="h-full bg-orange-500 rounded-full shadow-[0_0_15px_rgba(249,115,22,0.2)]" /></div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+          <section id="作品" className="py-24 px-6 bg-[#fafafa]">
+            <div className="max-w-7xl mx-auto">
+              <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+                <SectionTitle title="精选案例" subtitle="Selected Portfolio" />
+                <div className="flex flex-wrap gap-2">
+                  {categories.map(cat => (
+                    <button key={cat} onClick={() => setActiveTab(cat)} className={`px-6 py-2 rounded-full text-[10px] font-bold transition-all uppercase tracking-widest ${activeTab === cat ? 'bg-orange-500 text-white shadow-[0_10px_20px_rgba(249,115,22,0.3)]' : 'bg-white border text-gray-400 hover:border-orange-500 hover:text-orange-500'}`}>{cat}</button>
+                  ))}
+                </div>
+              </div>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <AnimatePresence mode='popLayout'>
+                  {filteredProjects.map((p) => (
+                    <motion.div layout key={p.id} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} onClick={() => onProjectClick(p)} className="group bg-white overflow-hidden rounded-3xl shadow-sm hover:shadow-2xl transition-all cursor-pointer border border-transparent hover:border-orange-100">
+                      <div className="aspect-[4/3] overflow-hidden relative"><img src={getOptimizedImageUrl(p.images?.[0], 800)} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" alt={p.title} loading="lazy" /><div className="absolute inset-0 bg-orange-500/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"><span className="text-orange-500 opacity-80 text-4xl">🔍</span></div></div>
+                      <div className="p-8"><p className="text-[10px] font-bold text-orange-600 uppercase mb-2 tracking-widest italic">{p.category || "未分类"}</p><h3 className="text-xl font-bold mb-3 group-hover:text-orange-600 transition-colors uppercase tracking-tight">{p.title}</h3><p className="text-sm text-gray-500 line-clamp-2 leading-relaxed">{p.desc}</p></div>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              </div>
+            </div>
+          </section>
+          <section id="经历" className="py-24 px-6 bg-white">
+            <div className="max-w-7xl mx-auto"><SectionTitle title="职业旅程" subtitle="Work Experience" /><div className="space-y-12">{experience.map((exp, i) => (<div key={i} className="grid md:grid-cols-[200px_1fr] gap-4 group"><div className="text-sm font-mono text-gray-400 group-hover:text-orange-500 transition-colors">{exp.period}</div><div><h3 className="text-2xl font-bold mb-1 tracking-tight uppercase group-hover:text-orange-600 transition-colors">{exp.role}</h3><p className="text-lg text-gray-600 mb-4 font-medium italic">{exp.company}</p><p className="text-gray-500 leading-relaxed max-w-2xl">{exp.desc}</p></div></div>))}</div></div>
+          </section>
+          <footer id="联系" className="bg-[#111] text-white py-32 px-6 text-center">
+            <h2 className="text-5xl md:text-8xl font-black mb-12 tracking-tighter uppercase italic opacity-20 hover:opacity-100 hover:text-orange-500 transition-all select-none">Contact Me</h2>
+            <div className="flex flex-col items-center gap-6"><a href={`mailto:${profile.email}`} className="text-xl md:text-4xl font-mono underline underline-offset-8 decoration-orange-900 hover:text-orange-500 transition-colors">{profile.email}</a><p className="text-gray-500 text-sm tracking-widest uppercase">WeChat: <span className="text-white">{profile.wechat}</span></p></div>
+          </footer>
+        </>
+      );
+    }
+
+    function AdminPanel({ profile, setProfile, skills, setSkills, projects, setProjects, experience, setExperience, saveStatus, onClose }) {
+      const [activeMenu, setActiveMenu] = useState('profile');
+
+      const generateFullHTML = () => {
+        const dataObj = { profile, skills, experience, projects };
+        const dataString = JSON.stringify(dataObj, null, 2);
+        
+        const scriptElement = document.getElementById('app-script');
+        if (!scriptElement) return "Error: Cannot find app script.";
+        
+        const scriptText = scriptElement.textContent;
+        const newScriptText = scriptText.replace(
+          /\/\/ === DATA_START ===[\s\S]*?\/\/ === DATA_END ===/,
+          `// === DATA_START ===\n    const MASTER_DATA = ${dataString};\n    // === DATA_END ===`
+        );
+
+        return `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Portfolio - ${profile.name}</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"><\/script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"><\/script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"><\/script>
+  <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"><\/script>
+  <style>
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#fafafa] text-[#1a1a1a] font-sans selection:bg-orange-500 selection:text-white">
+  <div id="root"></div>
+  <script id="app-script" type="text/babel">${newScriptText}<\/script>
+</body>
+</html>`;
+      };
+
+      const handleCopyCode = () => {
+        navigator.clipboard.writeText(generateFullHTML());
+        alert('完整 HTML 代码已复制！你可以直接用它覆盖你的 index.html 文件。');
+      };
+
+      const handleDownloadCode = () => {
+        const fullHtmlContent = generateFullHTML();
+        const blob = new Blob([fullHtmlContent], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Portfolio_${profile.name}.html`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      };
+
+      const updateProfile = (data) => setProfile(prev => ({ ...prev, ...data }));
+      const updateProject = (id, data) => setProjects(prev => prev.map(p => p.id === id ? { ...p, ...data } : p));
+      const addProject = () => setProjects(prev => [{ id: Date.now().toString(), title: "新作品", category: "新分类", images: ["", "", "", ""], desc: "" }, ...prev]);
+      const deleteProject = (id) => setProjects(prev => prev.filter(p => p.id !== id));
+      const updateExp = (id, data) => setExperience(prev => prev.map(e => e.id === id ? { ...e, ...data } : e));
+      const addExp = () => setExperience(prev => [...prev, { id: Date.now().toString(), role: "岗位", company: "公司", period: "2024", desc: "" }]);
+      const deleteExp = (id) => setExperience(prev => prev.filter(e => e.id !== id));
+      const updateSkill = (id, data) => setSkills(prev => prev.map(s => s.id === id ? { ...s, ...data } : s));
+      const addSkill = () => setSkills(prev => [...prev, { id: Date.now().toString(), name: "新技能", level: 50, subtext: "" }]);
+      const deleteSkill = (id) => setSkills(prev => prev.filter(s => s.id !== id));
+
+      return (
+        <div className="fixed inset-0 z-[60] bg-white flex flex-col md:flex-row overflow-hidden text-sm">
+          <div className="w-full md:w-64 bg-gray-50 border-r border-gray-100 p-8 space-y-2 flex-shrink-0 text-left">
+            <div className="mb-10 font-black tracking-tighter text-xl uppercase italic text-orange-500">Dashboard</div>
+            {[{ id: 'profile', label: '基础信息', icon: '👤' }, { id: 'projects', label: '作品管理', icon: '🎨' }, { id: 'experience', label: '工作历程', icon: '💼' }, { id: 'skills', label: '技术评分', icon: '🏆' }, { id: 'export', label: '导出 / 分享', icon: '📦' }].map(item => (
+              <button key={item.id} onClick={() => setActiveMenu(item.id)} className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-bold transition-all uppercase tracking-widest ${activeMenu === item.id ? 'bg-orange-500 text-white shadow-lg' : 'hover:bg-orange-100 text-gray-500 hover:text-orange-600'}`}>
+                <span className="text-lg">{item.icon}</span> {item.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex-1 overflow-y-auto p-8 md:p-16 bg-[#fafafa]">
+            <header className="flex justify-between items-center mb-12 text-left">
+              <div className="flex items-center gap-4">
+                <h1 className="text-3xl font-black uppercase tracking-tight italic">{activeMenu}</h1>
+                {saveStatus === 'saving' && <div className="text-[10px] font-bold text-orange-400 animate-pulse flex items-center gap-1"><span>☁️</span> 本地缓存保存中...</div>}
+                {saveStatus === 'saved' && <div className="text-[10px] font-bold text-green-600 flex items-center gap-1"><span>✅</span> 已保存至当前浏览器缓存</div>}
+              </div>
+              <button onClick={onClose} className="p-2 hover:bg-orange-100 hover:text-orange-500 rounded-full transition-colors text-xl">❌</button>
+            </header>
+
+            {activeMenu === 'profile' && (<div className="max-w-2xl space-y-8 bg-white p-10 rounded-3xl shadow-sm"><div className="grid md:grid-cols-2 gap-6"><AdminInput label="姓名" value={profile.name} onSync={val => updateProfile({ name: val })} /><AdminInput label="职位" value={profile.role} onSync={val => updateProfile({ role: val })} /><AdminInput label="微信号" value={profile.wechat} onSync={val => updateProfile({ wechat: val })} /><AdminInput label="邮箱" value={profile.email} onSync={val => updateProfile({ email: val })} /></div><AdminTextarea label="介绍" value={profile.bio} onSync={val => updateProfile({ bio: val })} /></div>)}
+
+            {activeMenu === 'projects' && (<div className="space-y-6"><button onClick={addProject} className="flex items-center gap-2 bg-orange-500 text-white px-6 py-3 rounded-full font-bold text-[10px] mb-6 shadow-xl uppercase hover:bg-orange-600"><span>➕</span> Add Project</button><div className="grid lg:grid-cols-2 gap-6">{projects.map(p => (<div key={p.id} className="bg-white p-8 rounded-3xl border border-gray-100 space-y-4 shadow-sm text-left"><div className="flex justify-between items-start"><div className="w-16 h-16 rounded-xl bg-gray-100 overflow-hidden"><img src={p.images?.[0]} className="object-cover w-full h-full" alt="" /></div><button onClick={() => deleteProject(p.id)} className="text-red-400 hover:text-red-600 text-lg">🗑️</button></div><AdminInput label="标题" value={p.title} onSync={val => updateProject(p.id, { title: val })} /><AdminInput label="分类" value={p.category} onSync={val => updateProject(p.id, { category: val })} placeholder="如：渲染、UI设计..." /><div className="grid grid-cols-2 gap-2">{[0,1,2,3].map(idx => (<AdminInput key={idx} placeholder={`图片链接 ${idx+1}`} value={p.images?.[idx] || ''} onSync={val => { const imgs = [...(p.images || [])]; imgs[idx] = val; updateProject(p.id, { images: imgs }); }} />))}</div><AdminTextarea label="描述" value={p.desc} onSync={val => updateProject(p.id, { desc: val })} rows={3} /></div>))}</div></div>)}
+
+            {activeMenu === 'experience' && (<div className="space-y-6 text-left"><button onClick={addExp} className="bg-orange-500 text-white px-6 py-3 rounded-full font-bold text-[10px] uppercase hover:bg-orange-600">Add Experience</button>{experience.map((exp) => (<div key={exp.id} className="bg-white p-8 rounded-3xl border shadow-sm"><div className="grid md:grid-cols-3 gap-4 mb-4"><AdminInput label="周期" value={exp.period} onSync={val => updateExp(exp.id, { period: val })} /><AdminInput label="公司" value={exp.company} onSync={val => updateExp(exp.id, { company: val })} /><AdminInput label="职位" value={exp.role} onSync={val => updateExp(exp.id, { role: val })} /></div><AdminTextarea label="描述内容" value={exp.desc} onSync={val => updateExp(exp.id, { desc: val })} rows={2} /><button onClick={() => deleteExp(exp.id)} className="text-red-400 mt-4 text-[10px] font-bold uppercase">Delete</button></div>))}</div>)}
+
+            {activeMenu === 'skills' && (<div className="space-y-6 text-left"><button onClick={addSkill} className="bg-orange-500 text-white px-6 py-3 rounded-full font-bold text-[10px] uppercase hover:bg-orange-600">Add Skill</button><div className="grid gap-6">{skills.map((s) => (<div key={s.id} className="bg-white p-8 rounded-3xl border shadow-sm space-y-4"><div className="grid md:grid-cols-2 gap-4"><AdminInput label="技能名称" value={s.name} onSync={val => updateSkill(s.id, { name: val })} /><div className="space-y-1"><label className="text-[10px] font-bold uppercase tracking-widest text-orange-500 block">熟练度 ({s.level}%)</label><input type="range" value={s.level} onChange={e => updateSkill(s.id, { level: parseInt(e.target.value) })} className="w-full accent-orange-500 h-10 cursor-pointer" /></div></div><AdminInput label="副文字 / 描述" value={s.subtext} onSync={val => updateSkill(s.id, { subtext: val })} /><div className="flex justify-end"><button onClick={() => deleteSkill(s.id)} className="text-red-400 text-[10px] font-bold uppercase flex items-center gap-1 hover:text-red-600 transition-opacity"><span>🗑️</span> Delete Skill</button></div></div>))}</div></div>)}
+
+            {activeMenu === 'export' && (
+              <div className="max-w-4xl space-y-6 text-left">
+                <div className="bg-orange-50 border border-orange-200 text-orange-700 p-8 rounded-3xl">
+                  <h3 className="font-black text-xl mb-4 uppercase tracking-tighter">打包发布简历</h3>
+                  <p className="mb-6 leading-relaxed">
+                    为了让别人打开文件时也能看到你刚刚更新的数据，你需要生成一个包含最新数据的固定版本 HTML 文件。
+                  </p>
+                  
+                  <div className="flex flex-col md:flex-row gap-4">
+                    <button onClick={handleDownloadCode} className="flex-1 bg-orange-500 text-white font-bold text-lg py-4 px-6 rounded-2xl shadow-lg hover:bg-orange-600 hover:shadow-xl hover:-translate-y-1 transition-all uppercase tracking-widest flex justify-center items-center gap-2 group">
+                      <span className="text-2xl group-hover:scale-110 transition-transform">⬇️</span> 一键下载最新 HTML 文件
+                    </button>
+                    
+                    <button onClick={handleCopyCode} className="flex-1 bg-white border-2 border-orange-200 text-orange-500 font-bold text-lg py-4 px-6 rounded-2xl shadow-sm hover:border-orange-500 hover:bg-orange-50 transition-all uppercase tracking-widest flex justify-center items-center gap-2 group">
+                      <span className="text-2xl group-hover:scale-110 transition-transform">📋</span> 复制完整源码
+                    </button>
+                  </div>
+                  
+                  <p className="mt-6 text-sm opacity-80 italic">
+                    * 推荐使用“一键下载”，下载后的新文件就可以直接发给 HR 或客户了！
+                  </p>
+                </div>
+
+                <div className="relative group">
+                  <div className="absolute top-4 right-4 bg-gray-800 text-gray-400 text-[10px] px-3 py-1 rounded font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">预览完整代码</div>
+                  <textarea readOnly value={generateFullHTML()} className="w-full h-[400px] bg-gray-900 text-green-400 font-mono text-xs p-6 rounded-3xl outline-none border-4 border-transparent focus:border-orange-500/30 transition-colors scrollbar-hide" />
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
